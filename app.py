@@ -61,30 +61,6 @@ international_teams = [
     "Sri Lanka",
 ]
 
-ipl_teams = [
-    "Sunrisers Hyderabad",
-    "Mumbai Indians",
-    "Royal Challengers Bangalore",
-    "Kolkata Knight Riders",
-    "Punjab Kings",
-    "Chennai Super Kings",
-    "Rajasthan Royals",
-    "Delhi Capitals",
-    "Gujarat Titans",
-    "Lucknow Super Giants",
-]
-
-bbl_teams = [
-    "Sydney Thunder",
-    "Brisbane Heat",
-    "Melbourne Renegades",
-    "Hobart Hurricanes",
-    "Perth Scorchers",
-    "Adelaide Strikers",
-    "Melbourne Stars",
-    "Sydney Sixers",
-]
-
 # ---------------- MANUAL CITIES ----------------
 cities = sorted(
     [
@@ -92,6 +68,7 @@ cities = sorted(
         "Sydney",
         "Brisbane",
         "Perth",
+        "Assam",
         "Adelaide",
         "Auckland",
         "Wellington",
@@ -129,6 +106,7 @@ cities = sorted(
 venues = sorted(
     [
         "Melbourne Cricket Ground",
+        "Barsapara Cricket Stadium",
         "Sydney Cricket Ground",
         "Brisbane Cricket Ground",
         "Perth Stadium",
@@ -161,6 +139,147 @@ venues = sorted(
     ]
 )
 
+# ---------------- City Wise Stadium ----------------
+city_venue_map = {
+    "Melbourne": ["Melbourne Cricket Ground"],
+    "Sydney": ["Sydney Cricket Ground"],
+    "Brisbane": ["Brisbane Cricket Ground"],
+    "Perth": ["Perth Stadium"],
+    "Adelaide": ["Adelaide Oval"],
+    "Auckland": ["Eden Park"],
+    "Wellington": ["Sky Stadium"],
+    "Christchurch": ["Eden Park"],
+    "London": ["Lord's", "The Oval"],
+    "Manchester": ["Old Trafford"],
+    "Nottingham": ["Trent Bridge"],
+    "Dubai": ["Dubai International Cricket Stadium"],
+    "Abu Dhabi": ["Sheikh Zayed Stadium"],
+    "Sharjah": ["Sharjah Cricket Stadium"],
+    "Mumbai": ["Wankhede Stadium"],
+    "Bengaluru": ["M Chinnaswamy Stadium"],
+    "Kolkata": ["Eden Gardens"],
+    "Delhi": ["Firoz Shah Kotla"],
+    "Chennai": ["Chepauk Stadium"],
+    "Ahmedabad": ["Narendra Modi Stadium"],
+    "Hyderabad": ["Rajiv Gandhi International Stadium"],
+    "Jaipur": ["Sawai Mansingh Stadium"],
+    "Cape Town": ["Newlands"],
+    "Johannesburg": ["Wanderers Stadium"],
+    "Durban": ["Kingsmead"],
+    "Karachi": ["National Stadium Karachi"],
+    "Lahore": ["Gaddafi Stadium"],
+    "Rawalpindi": ["Gaddafi Stadium"],
+    "Colombo": ["R Premadasa Stadium"],
+    "Kandy": ["Pallekele International Stadium"],
+    "Mirpur": ["Shere Bangla National Stadium"],
+    "Harare": ["Harare Sports Club"],
+    "Assam": ["Barsapara Cricket Stadium"],
+}
+
+# ------------------ IPL Teams and Cities --------------
+ipl_teams = [
+    "Sunrisers Hyderabad",
+    "Mumbai Indians",
+    "Royal Challengers Bangalore",
+    "Kolkata Knight Riders",
+    "Punjab Kings",
+    "Chennai Super Kings",
+    "Rajasthan Royals",
+    "Delhi Capitals",
+    "Gujarat Titans",
+    "Lucknow Super Giants",
+]
+
+ipl_cities = sorted(
+    [
+        "Assam",
+        "Mumbai",
+        "Delhi",
+        "Kolkata",
+        "Chennai",
+        "Bengaluru",
+        "Hyderabad",
+        "Jaipur",
+        "Lucknow",
+        "Ahmedabad",
+        "Chandigarh",
+        "Dharmshala",
+    ]
+)
+
+ipl_venues = sorted(
+    [
+        "Barsapara Cricket Stadium",
+        "Sawai Mansingh Stadium",
+        "Wankhede Stadium",
+        "M Chinnaswamy Stadium",
+        "Eden Gardens",
+        "Firoz Shah Kotla",
+        "Chepauk Stadium",
+        "Narendra Modi Stadium",
+        "Rajiv Gandhi International Stadium",
+        "Maharaja Yadavindra Singh International Cricket Stadium in Mullanpur"
+        "Himachal Pradesh Cricket Association Stadium",
+    ]
+)
+
+ipl_city_venue_map = {
+    "Mumbai": ["Wankhede Stadium"],
+    "Bengaluru": ["M Chinnaswamy Stadium"],
+    "Kolkata": ["Eden Gardens"],
+    "Delhi": ["Firoz Shah Kotla"],
+    "Chennai": ["Chepauk Stadium"],
+    "Ahmedabad": ["Narendra Modi Stadium"],
+    "Hyderabad": ["Rajiv Gandhi International Stadium"],
+    "Jaipur": ["Sawai Mansingh Stadium"],
+    "Assam": ["Barsapara Cricket Stadium"],
+    "Chandigarh": [
+        "Maharaja Yadavindra Singh International Cricket Stadium in Mullanpur"
+    ],
+    "Dharmshala": [
+        "Himachal Pradesh Cricket Association Stadium",
+    ],
+}
+# ------------- BBL cities and Venues ---------
+bbl_teams = [
+    "Sydney Thunder",
+    "Brisbane Heat",
+    "Melbourne Renegades",
+    "Hobart Hurricanes",
+    "Perth Scorchers",
+    "Adelaide Strikers",
+    "Melbourne Stars",
+    "Sydney Sixers",
+]
+
+bbl_cities = sorted(
+    [
+        "Melbourne",
+        "Sydney",
+        "Brisbane",
+        "Perth",
+        "Adelaide",
+    ]
+)
+
+bbl_venues = sorted(
+    [
+        "Melbourne Cricket Ground",
+        "Sydney Cricket Ground",
+        "Brisbane Cricket Ground",
+        "Perth Stadium",
+        "Adelaide Oval",
+    ]
+)
+
+bbl_city_venue_map = {
+    "Melbourne": ["Melbourne Cricket Ground"],
+    "Sydney": ["Sydney Cricket Ground"],
+    "Brisbane": ["Brisbane Cricket Ground"],
+    "Perth": ["Perth Stadium"],
+    "Adelaide": ["Adelaide Oval"],
+}
+
 # ---------------- HEADER ----------------
 st.markdown(
     """
@@ -177,18 +296,33 @@ st.markdown("---")
 # ---------------- FORMAT SELECT ----------------
 format_type = st.selectbox("🎯 Select Match Format", ["t20", "ipl", "bbl", "odi"])
 
-# ---------------- MODEL + TEAM ----------------
+# ---------------- FORMAT LOGIC ----------------
 if format_type == "ipl":
     team_list = ipl_teams
+    city_list = ipl_cities
+    venue_list = ipl_venues
+    venue_map = ipl_city_venue_map
     pipe = load_model("model/ipl_model.pkl")
+
 elif format_type == "bbl":
     team_list = bbl_teams
+    city_list = bbl_cities
+    venue_list = bbl_venues
+    venue_map = bbl_city_venue_map
     pipe = load_model("model/bbl_model.pkl")
+
 elif format_type == "t20":
     team_list = international_teams
+    city_list = cities
+    venue_list = venues
+    venue_map = city_venue_map
     pipe = load_model("model/t20_model.pkl")
+
 else:
     team_list = international_teams
+    city_list = cities
+    venue_list = venues
+    venue_map = city_venue_map
     pipe = load_model("model/odi_model.pkl")
 
 # ---------------- TEAM UI ----------------
@@ -209,9 +343,10 @@ st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
 col_loc1, col_loc2 = st.columns(2)
 
 with col_loc1:
-    city = st.selectbox("🌍 Match City (search)", cities)
+    city = st.selectbox("🌍 Match City (search)", city_list)
 with col_loc2:
-    venue = st.selectbox("🏟 Match Venue (search)", venues)
+    filtered_venues = venue_map.get(city, venue_list)
+    venue = st.selectbox("🏟 Match Venue", filtered_venues)
 
 st.markdown("</div>", unsafe_allow_html=True)
 
@@ -227,7 +362,7 @@ with col3:
 with col4:
     overs = st.number_input("Overs Completed", min_value=1.0)
 with col5:
-    wickets = st.number_input("Wickets Fallen", min_value=0, max_value=10)
+    wickets = st.number_input("Wickets Fallen", min_value=0, max_value=9)
 
 last_five = st.number_input("Runs in Last 5 Overs", min_value=0)
 
